@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ÇAKÜ Alternatif Enerji Topluluğu</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #070b12;
+      color: #f8fafc;
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 24px 16px;
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #1e293b;
+      margin-bottom: 24px;
+    }
+    .box {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 12px 0 6px;
+      font-size: 1.8rem;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.25rem;
+      color: #34d399;
+    }
+    p {
+      margin: 0 0 10px;
+      color: #cbd5e1;
+    }
+    ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 6px;
+    }
+    button {
+      background: #10b981;
+      color: #04100b;
+      border: 0;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button.ikincil {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+    }
+    button.sil {
+      background: #7f1d1d;
+      color: #fecaca;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+    input, select, textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 9px 10px;
+      border-radius: 6px;
+      border: 1px solid #334155;
+      background: #070b12;
+      color: #fff;
+      font-family: inherit;
+    }
+    .tam {
+      grid-column: 1 / -1;
+    }
+    #sonuc {
+      color: #34d399;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    footer {
+      text-align: center;
+      color: #64748b;
+      font-size: 0.85rem;
+      padding: 16px 0 8px;
+      user-select: none;
+    }
+    /* Gizli Yönetici Paneli */
+    #adminPanel {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      padding: 20px;
+      overflow-y: auto;
+      z-index: 99;
+    }
+    .admin-ic {
+      max-width: 860px;
+      margin: 24px auto;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .liste-ust {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      border-bottom: 1px solid #1e293b;
+      padding: 8px 6px;
+      text-align: left;
+    }
+    th {
+      color: #34d399;
+    }
+    @media (max-width: 640px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <svg width="260" height="58" viewBox="0 0 340 76" fill="none" aria-label="ÇAKÜ Alternatif Enerji">
+        <circle cx="38" cy="38" r="30" stroke="#10b981" stroke-width="2.5"/>
+        <ellipse cx="38" cy="38" rx="30" ry="12" transform="rotate(-28 38 38)" stroke="#38bdf8" stroke-width="1.8"/>
+        <ellipse cx="38" cy="38" rx="30" ry="12" transform="rotate(28 38 38)" stroke="#34d399" stroke-width="1.8"/>
+        <circle cx="38" cy="38" r="6" fill="#10b981"/>
+        <circle cx="62" cy="24" r="3.8" fill="#38bdf8"/>
+        <circle cx="14" cy="52" r="3.8" fill="#34d399"/>
+        <text x="80" y="34" fill="#ffffff" font-family="Arial, sans-serif" font-size="24" font-weight="bold" letter-spacing="1.5">ÇAKÜ</text>
+        <text x="80" y="56" fill="#34d399" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" letter-spacing="1.8">ALTERNATİF ENERJİ —</text>
+      </svg>
+      <a href="#basvuru"><button type="button">Katıl</button></a>
+    </div>
+
+    <div class="box">
+      <h1>Alternatif Enerji Kaynakları Topluluğu</h1>
+      <p><strong>Birlikte üretiyoruz, birlikte büyüyoruz.</strong></p>
+    </div>
+
+    <div class="box">
+      <h2>Kuruluş Amacımız</h2>
+      <p>
+        Üniversitemiz bünyesinde kurulması planlanan topluluğumuz, öğrencilerin yenilenebilir enerji teknolojileri, yazılım geliştirme ve dijital inovasyon alanlarında teorik bilgilerini pratiğe dökmelerini sağlamayı amaçlamaktadır. Topluluk; teknik atölyeler, endüstri iş birlikli projeler ve sosyal sorumluluk çalışmaları düzenleyerek, öğrencilerin mesleki networklerini genişletmelerine ve iş dünyasına donanımlı bireyler olarak hazırlanmalarına katkıda bulunacaktır.
+      </p>
+    </div>
+
+    <div class="box">
+      <h2>Neler Yapıyoruz?</h2>
+      <ul>
+        <li><strong>01</strong> — Haftalık toplantılar ve atölyeler</li>
+        <li><strong>02</strong> — Endüstri iş birlikli projeler</li>
+        <li><strong>03</strong> — Gezi, söyleşi ve sosyal sorumluluk projeleri</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>Sen de aramıza katıl!</h2>
+      <p><strong>Toplantı:</strong> Kurşunlu MYO (Duyuru ile bildirilir)</p>
+      <p><strong>Danışman öğretmen:</strong> Abdullah Yaman</p>
+      <p><strong>Instagram:</strong> @caku_alternatifenerji</p>
+    </div>
+
+    <div class="box" id="basvuru">
+      <h2>Topluluk Üyelik Başvuru Formu</h2>
+      <p>Aramıza katılmak için aşağıdaki bilgileri doldurup başvurunu gönderebilirsin.</p>
+
+      <form id="basvuruFormu">
+        <div class="form-grid">
+          <div>
+            <label for="ad">Ad Soyad</label>
+            <input type="text" id="ad" placeholder="Adınız Soyadınız" required>
+          </div>
+          <div>
+            <label for="ogrNo">Öğrenci Numarası</label>
+            <input type="text" id="ogrNo" placeholder="Öğrenci numaranız" required>
+          </div>
+          <div>
+            <label for="bolum">Ön Lisans Programı / Bölüm</label>
+            <input type="text" id="bolum" placeholder="Örn: Alternatif Enerji Kaynakları Teknolojisi" required>
+          </div>
+          <div>
+            <label for="sinif">Sınıf (Ön Lisans)</label>
+            <select id="sinif">
+              <option value="1. Sınıf">1. Sınıf</option>
+              <option value="2. Sınıf">2. Sınıf</option>
+            </select>
+          </div>
+          <div>
+            <label for="alan">İlgi Duyduğun Alan</label>
+            <select id="alan">
+              <option value="Yenilenebilir Enerji Teknolojileri">Yenilenebilir Enerji Teknolojileri</option>
+              <option value="Yazılım Geliştirme ve Dijital İnovasyon">Yazılım Geliştirme ve Dijital İnovasyon</option>
+              <option value="Proje ve AR-GE Çalışmaları">Proje ve AR-GE Çalışmaları</option>
+              <option value="Etkinlik ve Organizasyon">Etkinlik ve Organizasyon</option>
+            </select>
+          </div>
+          <div>
+            <label for="iletisim">Telefon veya Instagram</label>
+            <input type="text" id="iletisim" placeholder="05XX... veya @kullaniciadi" required>
+          </div>
+          <div class="tam">
+            <label for="not">Eklemek İstediklerin (İsteğe bağlı)</label>
+            <textarea id="not" rows="2" placeholder="Kısaca ilgi alanlarından bahsedebilirsin..."></textarea>
+          </div>
+          <div class="tam">
+            <button type="submit">Başvuruyu Gönder</button>
+            <div id="sonuc"></div>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <footer id="gizliTetik">
+      Çankırı Karatekin Üniversitesi • Kurşunlu Meslek Yüksekokulu
+    </footer>
+  </div>
+
+  <!-- Sadece Şifre ile Açılan Başvuru Listesi -->
+  <div id="adminPanel">
+    <div class="admin-ic">
+      <div class="liste-ust">
+        <h2 style="margin:0;">Alınan Başvurular (<span id="sayi">0</span>)</h2>
+        <div>
+          <button type="button" class="ikincil" id="csvIndirBtn">Excel (CSV) İndir</button>
+          <button type="button" class="ikincil" id="temizleBtn">Tümünü Sil</button>
+          <button type="button" id="kapatAdminBtn">Kapat</button>
+        </div>
+      </div>
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Ad Soyad</th>
+              <th>Öğrenci No</th>
+              <th>Program / Sınıf</th>
+              <th>Alan</th>
+              <th>İletişim</th>
+              <th>Not</th>
+              <th>Tarih</th>
+              <th>İşlem</th>
+            </tr>
+          </thead>
+          <tbody id="basvuruTablo"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var ANAHTAR = "caku_alternatif_enerji_basvurular";
+    var YONETICI_SIFRE = "caku2026";
+
+    var form = document.getElementById("basvuruFormu");
+    var tablo = document.getElementById("basvuruTablo");
+    var sayiEl = document.getElementById("sayi");
+    var sonucEl = document.getElementById("sonuc");
+    var adminPanel = document.getElementById("adminPanel");
+
+    function kayitlariGetir() {
+      try {
+        return JSON.parse(localStorage.getItem(ANAHTAR) || "[]");
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function kayitlariYaz(liste) {
+      localStorage.setItem(ANAHTAR, JSON.stringify(liste));
+      tabloyuCiz();
+    }
+
+    function tabloyuCiz() {
+      var liste = kayitlariGetir();
+      sayiEl.textContent = liste.length;
+      tablo.innerHTML = "";
+
+      if (liste.length === 0) {
+        tablo.innerHTML = '<tr><td colspan="8" style="color:#94a3b8;">Henüz kayıtlı başvuru yok.</td></tr>';
+        return;
+      }
+
+      liste.forEach(function (k, index) {
+        var tr = document.createElement("tr");
+        tr.innerHTML =
+          "<td>" + k.ad + "</td>" +
+          "<td>" + k.ogrNo + "</td>" +
+          "<td>" + k.bolum + " (" + k.sinif + ")</td>" +
+          "<td>" + k.alan + "</td>" +
+          "<td>" + k.iletisim + "</td>" +
+          "<td>" + (k.not || "-") + "</td>" +
+          "<td>" + k.tarih + "</td>" +
+          '<td><button type="button" class="sil" onclick="kayitSil(' + index + ')">Sil</button></td>';
+        tablo.appendChild(tr);
+      });
+    }
+
+    function kayitSil(index) {
+      var liste = kayitlariGetir();
+      liste.splice(index, 1);
+      kayitlariYaz(liste);
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var yeniKayit = {
+        ad: document.getElementById("ad").value.trim(),
+        ogrNo: document.getElementById("ogrNo").value.trim(),
+        bolum: document.getElementById("bolum").value.trim(),
+        sinif: document.getElementById("sinif").value,
+        alan: document.getElementById("alan").value,
+        iletisim: document.getElementById("iletisim").value.trim(),
+        not: document.getElementById("not").value.trim(),
+        tarih: new Date().toLocaleDateString("tr-TR")
+      };
+
+      var liste = kayitlariGetir();
+      liste.push(yeniKayit);
+      kayitlariYaz(liste);
+
+      sonucEl.textContent = yeniKayit.ad + ", başvurunuz alındı.";
+      form.reset();
+    });
+
+    // Alt yazıya 5 kez tıklanınca şifre sorar
+    var tikSayaci = 0;
+    var tikZaman = null;
+    document.getElementById("gizliTetik").addEventListener("click", function () {
+      tikSayaci++;
+      clearTimeout(tikZaman);
+      tikZaman = setTimeout(function () { tikSayaci = 0; }, 1500);
+      if (tikSayaci >= 5) {
+        tikSayaci = 0;
+        var girilen = prompt("Yönetici şifresi:");
+        if (girilen === YONETICI_SIFRE) {
+          tabloyuCiz();
+          adminPanel.style.display = "block";
+        }
+      }
+    });
+
+    document.getElementById("kapatAdminBtn").addEventListener("click", function () {
+      adminPanel.style.display = "none";
+    });
+
+    document.getElementById("csvIndirBtn").addEventListener("click", function () {
+      var liste = kayitlariGetir();
+      if (liste.length === 0) {
+        alert("İndirilecek başvuru bulunmuyor.");
+        return;
+      }
+      var satirlar = ["Ad Soyad;Ogrenci No;Program;Sinif;Ilgi Alani;Iletisim;Not;Tarih"];
+      liste.forEach(function (k) {
+        satirlar.push([k.ad, k.ogrNo, k.bolum, k.sinif, k.alan, k.iletisim, k.not, k.tarih].join(";"));
+      });
+      var blob = new Blob(["\uFEFF" + satirlar.join("\n")], { type: "text/csv;charset=utf-8;" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "caku-alternatif-enerji-basvurular.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("temizleBtn").addEventListener("click", function () {
+      if (confirm("Tüm kayıtlı başvurular silinsin mi?")) {
+        kayitlariYaz([]);
+      }
+    });
+  </script>
+</body>
+</html>
